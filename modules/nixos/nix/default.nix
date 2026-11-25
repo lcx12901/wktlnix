@@ -194,7 +194,6 @@ in
 
           # substituters to use
           substituters = [
-            "https://cache.garnix.io" # garnix binary cache, hosts prismlauncher
             "https://cache.nixos.org" # funny binary cache
             "https://nix-community.cachix.org" # nix-community cache
             "https://nixpkgs-unfree.cachix.org" # unfree-package cache
@@ -208,7 +207,6 @@ in
             "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
             "nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs="
             "numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE="
-            "cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g="
             "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
             "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
           ];
