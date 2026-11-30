@@ -6,8 +6,8 @@ let
   antfuSkills = pkgs.fetchFromGitHub {
     owner = "antfu";
     repo = "skills";
-    rev = "feb0f3aba6566426f12230e7fc7a10d97c1293bb";
-    sha256 = "sha256-o/OH4HGRhBH9p08UfUX8K31JuISSIDO9O4zZDrwzJL4=";
+    rev = "0ecc25a6dcc805074133f7315fb6965450c70990";
+    sha256 = "sha256-HHc2baoEU7n9m04HTnp4uFwtUZqmn6Cc80ABLToBVWo=";
   };
 
   asuSkills = pkgs.fetchFromGitHub {
