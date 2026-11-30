@@ -10,6 +10,7 @@ let
     mkIf
     mkEnableOption
     ;
+  inherit (lib.wktlnix) enabled;
 
   persist = osConfig.wktlnix.system.persist.enable;
 
@@ -31,8 +32,19 @@ in
   };
 
   config = mkIf cfg.enable {
+    wktlnix.programs.graphical.browsers.chrome = enabled;
+
     home = {
       packages = [ pkgs.llm-agents.omp ];
+
+      sessionVariables =
+        let
+          chromePath = lib.getExe pkgs.google-chrome;
+        in
+        {
+          CHROME_PATH = chromePath;
+          PUPPETEER_EXECUTABLE_PATH = chromePath;
+        };
 
       activation = {
         ompConfig = {
