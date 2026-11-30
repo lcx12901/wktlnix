@@ -9,6 +9,13 @@ let
     rev = "feb0f3aba6566426f12230e7fc7a10d97c1293bb";
     sha256 = "sha256-o/OH4HGRhBH9p08UfUX8K31JuISSIDO9O4zZDrwzJL4=";
   };
+
+  asuSkills = pkgs.fetchFromGitHub {
+    owner = "Hisn00w";
+    repo = "ASu-skills";
+    rev = "5d6592acadcd77385a884c1de042986486cfe2bc";
+    sha256 = "sha256-lNCMhMsmt8h3YMA2lTOIpdbWxzK4OvOOOq2RZmGMfPk=";
+  };
 in
 (pkgs.formats.yaml { }).generate "omp-config.yml" {
   modelRoles = {
@@ -40,5 +47,6 @@ in
 
   skills.customDirectories = [
     "${antfuSkills}/skills"
+    "${asuSkills}/skills"
   ];
 }
