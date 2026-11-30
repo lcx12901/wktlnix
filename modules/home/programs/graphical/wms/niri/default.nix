@@ -42,6 +42,7 @@ in
         };
         graphical = {
           browsers.zen = enabled;
+          browsers.chrome = enabled;
           bars.noctalia = enabled;
 
           addons = {
