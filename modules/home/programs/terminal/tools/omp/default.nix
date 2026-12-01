@@ -39,7 +39,8 @@ in
 
       sessionVariables =
         let
-          chromePath = lib.getExe pkgs.google-chrome;
+          # 引用 chrome 模块的 finalPackage，保证和实际安装的是同一个二进制（含 Widevine）
+          chromePath = lib.getExe config.programs.chromium.finalPackage;
         in
         {
           CHROME_PATH = chromePath;
