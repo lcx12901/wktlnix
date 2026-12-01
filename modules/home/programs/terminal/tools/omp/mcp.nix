@@ -21,6 +21,10 @@ in
         "--mcp"
       ];
     };
+    ui-skills = {
+      type = "http";
+      url = "https://www.ui-skills.com/mcp";
+    };
   }
   // lib.optionalAttrs config.wktlnix.programs.terminal.tools.mnemos.enable {
     mnemos = {
