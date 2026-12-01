@@ -79,6 +79,24 @@
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
     zed-extensions.url = "github:DuskSystems/nix-zed-extensions";
 
+    # Agent skills
+    agent-skills = {
+      url = "github:Kyure-A/agent-skills-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    antfu-skills = {
+      url = "github:antfu/skills";
+      flake = false;
+    };
+    asu-skills = {
+      url = "github:Hisn00w/ASu-skills";
+      flake = false;
+    };
+    nix-skills = {
+      url = "github:olafkfreund/nix-skills";
+      flake = false;
+    };
+
     # my wallpapers
     wallpapers = {
       url = "github:lcx12901/wallpapers";
