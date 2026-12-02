@@ -5,12 +5,12 @@ let
 in
 (pkgs.formats.yaml { }).generate "omp-config.yml" {
   modelRoles = {
-    default = "opencode-go/mimo-v2.6-flash:xhigh";
-    plan = "opencode-go/mimo-v2.6-flash:xhigh";
-    slow = "opencode-go/mimo-v2.6-flash:xhigh";
-    designer = "opencode-go/mimo-v2.6-flash:xhigh";
-    smol = "opencode-go/mimo-v2.6-flash:xhigh";
-    vision = "opencode-go/qwen3.5-plus:high";
+    default = "opencode-go/mimo-v2.6-flash:medium";
+    plan = "opencode-go/mimo-v2.6-flash:medium";
+    slow = "opencode-go/mimo-v2.6-flash:medium";
+    designer = "opencode-go/mimo-v2.6-flash:medium";
+    smol = "opencode-go/mimo-v2.6-flash:medium";
+    vision = "opencode-go/qwen3.5-plus:medium";
   };
   setupVersion = 2;
   startup.quiet = true;
