@@ -13,6 +13,7 @@ in
     vision = "opencode-go/qwen3.5-plus:medium";
   };
   setupVersion = 2;
+  browser.relay = true;
   startup.quiet = true;
   theme = {
     dark = "dark-catppuccin";
