@@ -41,8 +41,10 @@ in
           tools.zellij = enabled;
         };
         graphical = {
-          browsers.zen = enabled;
-          browsers.chrome = enabled;
+          browsers = {
+            chromium = enabled;
+            zen = enabled;
+          };
           bars.noctalia = enabled;
 
           addons = {

@@ -32,7 +32,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    wktlnix.programs.graphical.browsers.chrome = enabled;
+    wktlnix.programs.graphical.browsers.chromium = enabled;
 
     home = {
       packages = [ pkgs.llm-agents.omp ];
