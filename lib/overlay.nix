@@ -15,7 +15,4 @@ in
 
   # Add home-manager lib functions
   inherit (inputs.home-manager.lib) hm;
-
-  # Add niri lib functions
-  inherit (inputs.niri.lib) kdl;
 }

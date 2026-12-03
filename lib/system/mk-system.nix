@@ -56,7 +56,6 @@ inputs.nixpkgs.lib.nixosSystem {
     inputs.sops-nix.nixosModules.sops
     inputs.impermanence.nixosModules.impermanence
     inputs.stylix.nixosModules.stylix
-    inputs.niri.nixosModules.niri
     inputs.fast-nix-gc.nixosModules.default
     inputs.chaotic.nixosModules.default
 

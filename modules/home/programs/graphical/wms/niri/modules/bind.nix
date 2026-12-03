@@ -5,21 +5,14 @@
   ...
 }:
 let
-  inherit (lib) mkIf getExe getExe';
-  inherit (lib.kdl)
-    node
-    leaf
-    flag
-    plain
+  inherit (lib)
+    mkIf
+    getExe
+    getExe'
+    concatMap
+    listToAttrs
+    range
     ;
-
-  node' =
-    name: arg: children:
-    node name [ arg ] children;
-
-  leaf' = name: arg: leaf name [ arg ];
-
-  spawn = leaf "spawn";
 
   noctalia =
     cmd:
@@ -37,325 +30,184 @@ let
 in
 {
   config = mkIf config.wktlnix.programs.graphical.wms.niri.enable {
-    programs.niri = {
-      config = [
-        (plain "binds" (
-          [
-            (plain "Mod+W" [
-              (spawn (noctalia "panel-toggle launcher"))
-            ])
-            (node' "Mod+X" { repeat = false; } [
-              (spawn (noctalia "panel-toggle clipboard"))
-            ])
-            (plain "Mod+Shift+P" [
-              (spawn (noctalia "session lock"))
-            ])
-            (plain "Mod+Shift+Slash" [
-              (flag "show-hotkey-overlay")
-            ])
-            (plain "Mod+Return" [
-              (spawn [ ghostty ])
-            ])
-            (plain "Mod+T" [
-              (spawn [ telegram ])
-            ])
-            (plain "Mod+B" [
-              (spawn [ zen-browser ])
-            ])
-            (plain "Mod+Space" [
-              (flag "toggle-column-tabbed-display")
-            ])
-            (node' "XF86AudioRaiseVolume" { allow-when-locked = true; } [
-              (spawn [
-                wpctl
-                "set-volume"
-                "@DEFAULT_AUDIO_SINK@"
-                "0.1+"
-              ])
-            ])
-            (node' "XF86AudioLowerVolume" { allow-when-locked = true; } [
-              (spawn [
-                wpctl
-                "set-volume"
-                "@DEFAULT_AUDIO_SINK@"
-                "0.1-"
-              ])
-            ])
-            (node' "XF86AudioMute" { allow-when-locked = true; } [
-              (spawn [
-                wpctl
-                "set-volume"
-                "@DEFAULT_AUDIO_SINK@"
-                "toggle"
-              ])
-            ])
-            (node' "XF86AudioMicMute" { allow-when-locked = true; } [
-              (spawn [
-                wpctl
-                "set-volume"
-                "@DEFAULT_AUDIO_SOURCE@"
-                "toggle"
-              ])
-            ])
-            (plain "Mod+Q" [
-              (flag "close-window")
-            ])
-            (node' "Mod+O" { repeat = false; } [
-              (flag "toggle-overview")
-            ])
-            (plain "Mod+Left" [
-              (flag "focus-column-left")
-            ])
-            (plain "Mod+Down" [
-              (flag "focus-window-down")
-            ])
-            (plain "Mod+Up" [
-              (flag "focus-window-up")
-            ])
-            (plain "Mod+Right" [
-              (flag "focus-column-right")
-            ])
-            (plain "Mod+H" [
-              (flag "focus-column-or-monitor-left")
-            ])
-            (plain "Mod+J" [
-              (flag "focus-window-or-workspace-down")
-            ])
-            (plain "Mod+K" [
-              (flag "focus-window-or-workspace-up")
-            ])
-            (plain "Mod+L" [
-              (flag "focus-column-or-monitor-right")
-            ])
-            (plain "Mod+Shift+Left" [
-              (flag "move-column-left")
-            ])
-            (plain "Mod+Shift+Down" [
-              (flag "move-window-down")
-            ])
-            (plain "Mod+Shift+Up" [
-              (flag "move-window-up")
-            ])
-            (plain "Mod+Shift+Right" [
-              (flag "move-column-right")
-            ])
-            (plain "Mod+Shift+H" [
-              (flag "move-column-left-or-to-monitor-left")
-            ])
-            (plain "Mod+Shift+J" [
-              (flag "move-window-down-or-to-workspace-down")
-            ])
-            (plain "Mod+Shift+K" [
-              (flag "move-window-up-or-to-workspace-up")
-            ])
-            (plain "Mod+Shift+L" [
-              (flag "move-column-right-or-to-monitor-right")
-            ])
-            (plain "Mod+Home" [
-              (flag "focus-column-first")
-            ])
-            (plain "Mod+End" [
-              (flag "focus-column-last")
-            ])
-            (plain "Mod+Ctrl+Home" [
-              (flag "move-column-to-first")
-            ])
-            (plain "Mod+Ctrl+End" [
-              (flag "move-column-to-last")
-            ])
-            (plain "Mod+Ctrl+Left" [
-              (flag "focus-monitor-left")
-            ])
-            (plain "Mod+Ctrl+Down" [
-              (flag "focus-monitor-down")
-            ])
-            (plain "Mod+Ctrl+Up" [
-              (flag "focus-monitor-up")
-            ])
-            (plain "Mod+Ctrl+Right" [
-              (flag "focus-monitor-right")
-            ])
-            (plain "Mod+Ctrl+H" [
-              (flag "focus-monitor-left")
-            ])
-            (plain "Mod+Ctrl+J" [
-              (flag "focus-monitor-down")
-            ])
-            (plain "Mod+Ctrl+K" [
-              (flag "focus-monitor-up")
-            ])
-            (plain "Mod+Ctrl+L" [
-              (flag "focus-monitor-right")
-            ])
-            (plain "Mod+Shift+Ctrl+Left" [
-              (flag "move-column-to-monitor-left")
-            ])
-            (plain "Mod+Shift+Ctrl+Down" [
-              (flag "move-column-to-monitor-down")
-            ])
-            (plain "Mod+Shift+Ctrl+Up" [
-              (flag "move-column-to-monitor-up")
-            ])
-            (plain "Mod+Shift+Ctrl+Right" [
-              (flag "move-column-to-monitor-right")
-            ])
-            (plain "Mod+Shift+Ctrl+H" [
-              (flag "move-column-to-monitor-left")
-            ])
-            (plain "Mod+Shift+Ctrl+J" [
-              (flag "move-column-to-monitor-down")
-            ])
-            (plain "Mod+Shift+Ctrl+K" [
-              (flag "move-column-to-monitor-up")
-            ])
-            (plain "Mod+Shift+Ctrl+L" [
-              (flag "move-column-to-monitor-right")
-            ])
-            (plain "Mod+Page_Down" [
-              (flag "focus-workspace-down")
-            ])
-            (plain "Mod+Page_Up" [
-              (flag "focus-workspace-up")
-            ])
-            (plain "Mod+U" [
-              (flag "focus-workspace-down")
-            ])
-            (plain "Mod+I" [
-              (flag "focus-workspace-up")
-            ])
-            (plain "Mod+Shift+Page_Down" [
-              (flag "move-column-to-workspace-down")
-            ])
-            (plain "Mod+Shift+Page_Up" [
-              (flag "move-column-to-workspace-up")
-            ])
-            (plain "Mod+Shift+U" [
-              (flag "move-column-to-workspace-down")
-            ])
-            (plain "Mod+Shift+I" [
-              (flag "move-column-to-workspace-up")
-            ])
-            (plain "Mod+Ctrl+Page_Down" [
-              (flag "move-workspace-down")
-            ])
-            (plain "Mod+Ctrl+Page_Up" [
-              (flag "move-workspace-up")
-            ])
-            (plain "Mod+Ctrl+U" [
-              (flag "move-workspace-down")
-            ])
-            (plain "Mod+Ctrl+I" [
-              (flag "move-workspace-up")
-            ])
-            (node' "Mod+Shift+WheelScrollDown" { cooldown-ms = 150; } [
-              (flag "focus-workspace-down")
-            ])
-            (node' "Mod+Shift+WheelScrollUp" { cooldown-ms = 150; } [
-              (flag "focus-workspace-up")
-            ])
-            (plain "Mod+WheelScrollDown" [
-              (flag "focus-column-right")
-            ])
-            (plain "Mod+WheelScrollUp" [
-              (flag "focus-column-left")
-            ])
-          ]
-          ++ (lib.concatMap (n: [
-            (plain "Mod+${toString n}" [
-              (leaf' "focus-workspace" n)
-            ])
-            (plain "Mod+Shift+${toString n}" [
-              (leaf' "move-column-to-workspace" n)
-            ])
-          ]) (lib.range 1 9))
-          ++ [
-            (plain "Mod+F" [
-              (flag "toggle-window-floating")
-            ])
-            (plain "Mod+Shift+F" [
-              (flag "toggle-windowed-fullscreen")
-            ])
-            (plain "Mod+Tab" [
-              (flag "focus-window-previous")
-            ])
-            (plain "Mod+Shift+Tab" [
-              (flag "switch-focus-between-floating-and-tiling")
-            ])
-            (plain "Mod+BracketLeft" [
-              (flag "consume-or-expel-window-left")
-            ])
-            (plain "Mod+BracketRight" [
-              (flag "consume-or-expel-window-right")
-            ])
-            (plain "Mod+Comma" [
-              (flag "consume-window-into-column")
-            ])
-            (plain "Mod+Period" [
-              (flag "expel-window-from-column")
-            ])
-            (node' "Mod+R" { repeat = false; } [
-              (flag "switch-preset-column-width")
-            ])
-            (node' "Mod+Shift+R" { repeat = false; } [
-              (flag "switch-preset-window-height")
-            ])
-            (plain "Mod+Ctrl+R" [
-              (flag "reset-window-height")
-            ])
-            (node' "Mod+M" { repeat = false; } [
-              (flag "maximize-column")
-            ])
-            (node' "Mod+Shift+M" { repeat = false; } [
-              (flag "fullscreen-window")
-            ])
-            (plain "Mod+Z" [
-              (flag "center-column")
-            ])
-            (node' "Mod+Minus" { repeat = false; } [
-              (leaf' "set-column-width" "-10%")
-            ])
-            (node' "Mod+Equal" { repeat = false; } [
-              (leaf' "set-column-width" "+10%")
-            ])
-            (node' "Mod+Shift+Minus" { repeat = false; } [
-              (leaf' "set-window-height" "-10%")
-            ])
-            (node' "Mod+Shift+Equal" { repeat = false; } [
-              (leaf' "set-window-height" "+10%")
-            ])
-            (plain "Print" [
-              (spawn [
-                flameshot
-                "gui"
-              ])
-            ])
-            (plain "Shift+Print" [
-              (leaf' "screenshot" { show-pointer = false; })
-            ])
-            (plain "Ctrl+Print" [
-              (leaf' "screenshot-screen" { write-to-disk = false; })
-            ])
-            (plain "Alt+Print" [
-              (leaf' "screenshot-window" { write-to-disk = false; })
-            ])
-            (plain "Mod+Shift+Q" [
-              (flag "quit")
-            ])
-            (plain "Mod+E" [
-              (flag "expand-column-to-available-width")
-            ])
-            (plain "Mod+Shift+S" [
-              (flag "toggle-keyboard-shortcuts-inhibit")
-            ])
-            (plain "Mod+Shift+C" [
-              (flag "set-dynamic-cast-window")
-            ])
-            (plain "Mod+Shift+Ctrl+C" [
-              (flag "clear-dynamic-cast-target")
-            ])
-          ]
-        ))
-      ];
-    };
+    wayland.windowManager.niri.settings.binds =
+      {
+        "Mod+W".spawn = noctalia "panel-toggle launcher";
+        "Mod+X" = {
+          _props.repeat = false;
+          spawn = noctalia "panel-toggle clipboard";
+        };
+        "Mod+Shift+P".spawn = noctalia "session lock";
+        "Mod+Shift+Slash".show-hotkey-overlay = { };
+        "Mod+Return".spawn = [ ghostty ];
+        "Mod+T".spawn = [ telegram ];
+        "Mod+B".spawn = [ zen-browser ];
+        "Mod+Space".toggle-column-tabbed-display = { };
+        "XF86AudioRaiseVolume" = {
+          _props.allow-when-locked = true;
+          spawn = [
+            wpctl
+            "set-volume"
+            "@DEFAULT_AUDIO_SINK@"
+            "0.1+"
+          ];
+        };
+        "XF86AudioLowerVolume" = {
+          _props.allow-when-locked = true;
+          spawn = [
+            wpctl
+            "set-volume"
+            "@DEFAULT_AUDIO_SINK@"
+            "0.1-"
+          ];
+        };
+        "XF86AudioMute" = {
+          _props.allow-when-locked = true;
+          spawn = [
+            wpctl
+            "set-volume"
+            "@DEFAULT_AUDIO_SINK@"
+            "toggle"
+          ];
+        };
+        "XF86AudioMicMute" = {
+          _props.allow-when-locked = true;
+          spawn = [
+            wpctl
+            "set-volume"
+            "@DEFAULT_AUDIO_SOURCE@"
+            "toggle"
+          ];
+        };
+        "Mod+Q".close-window = { };
+        "Mod+O" = {
+          _props.repeat = false;
+          toggle-overview = { };
+        };
+        "Mod+Left".focus-column-left = { };
+        "Mod+Down".focus-window-down = { };
+        "Mod+Up".focus-window-up = { };
+        "Mod+Right".focus-column-right = { };
+        "Mod+H".focus-column-or-monitor-left = { };
+        "Mod+J".focus-window-or-workspace-down = { };
+        "Mod+K".focus-window-or-workspace-up = { };
+        "Mod+L".focus-column-or-monitor-right = { };
+        "Mod+Shift+Left".move-column-left = { };
+        "Mod+Shift+Down".move-window-down = { };
+        "Mod+Shift+Up".move-window-up = { };
+        "Mod+Shift+Right".move-column-right = { };
+        "Mod+Shift+H".move-column-left-or-to-monitor-left = { };
+        "Mod+Shift+J".move-window-down-or-to-workspace-down = { };
+        "Mod+Shift+K".move-window-up-or-to-workspace-up = { };
+        "Mod+Shift+L".move-column-right-or-to-monitor-right = { };
+        "Mod+Home".focus-column-first = { };
+        "Mod+End".focus-column-last = { };
+        "Mod+Ctrl+Home".move-column-to-first = { };
+        "Mod+Ctrl+End".move-column-to-last = { };
+        "Mod+Ctrl+Left".focus-monitor-left = { };
+        "Mod+Ctrl+Down".focus-monitor-down = { };
+        "Mod+Ctrl+Up".focus-monitor-up = { };
+        "Mod+Ctrl+Right".focus-monitor-right = { };
+        "Mod+Ctrl+H".focus-monitor-left = { };
+        "Mod+Ctrl+J".focus-monitor-down = { };
+        "Mod+Ctrl+K".focus-monitor-up = { };
+        "Mod+Ctrl+L".focus-monitor-right = { };
+        "Mod+Shift+Ctrl+Left".move-column-to-monitor-left = { };
+        "Mod+Shift+Ctrl+Down".move-column-to-monitor-down = { };
+        "Mod+Shift+Ctrl+Up".move-column-to-monitor-up = { };
+        "Mod+Shift+Ctrl+Right".move-column-to-monitor-right = { };
+        "Mod+Shift+Ctrl+H".move-column-to-monitor-left = { };
+        "Mod+Shift+Ctrl+J".move-column-to-monitor-down = { };
+        "Mod+Shift+Ctrl+K".move-column-to-monitor-up = { };
+        "Mod+Shift+Ctrl+L".move-column-to-monitor-right = { };
+        "Mod+Page_Down".focus-workspace-down = { };
+        "Mod+Page_Up".focus-workspace-up = { };
+        "Mod+U".focus-workspace-down = { };
+        "Mod+I".focus-workspace-up = { };
+        "Mod+Shift+Page_Down".move-column-to-workspace-down = { };
+        "Mod+Shift+Page_Up".move-column-to-workspace-up = { };
+        "Mod+Shift+U".move-column-to-workspace-down = { };
+        "Mod+Shift+I".move-column-to-workspace-up = { };
+        "Mod+Ctrl+Page_Down".move-workspace-down = { };
+        "Mod+Ctrl+Page_Up".move-workspace-up = { };
+        "Mod+Ctrl+U".move-workspace-down = { };
+        "Mod+Ctrl+I".move-workspace-up = { };
+        "Mod+Shift+WheelScrollDown" = {
+          _props.cooldown-ms = 150;
+          focus-workspace-down = { };
+        };
+        "Mod+Shift+WheelScrollUp" = {
+          _props.cooldown-ms = 150;
+          focus-workspace-up = { };
+        };
+        "Mod+WheelScrollDown".focus-column-right = { };
+        "Mod+WheelScrollUp".focus-column-left = { };
+        "Mod+F".toggle-window-floating = { };
+        "Mod+Shift+F".toggle-windowed-fullscreen = { };
+        "Mod+Tab".focus-window-previous = { };
+        "Mod+Shift+Tab".switch-focus-between-floating-and-tiling = { };
+        "Mod+BracketLeft".consume-or-expel-window-left = { };
+        "Mod+BracketRight".consume-or-expel-window-right = { };
+        "Mod+Comma".consume-window-into-column = { };
+        "Mod+Period".expel-window-from-column = { };
+        "Mod+R" = {
+          _props.repeat = false;
+          switch-preset-column-width = { };
+        };
+        "Mod+Shift+R" = {
+          _props.repeat = false;
+          switch-preset-window-height = { };
+        };
+        "Mod+Ctrl+R".reset-window-height = { };
+        "Mod+M" = {
+          _props.repeat = false;
+          maximize-column = { };
+        };
+        "Mod+Shift+M" = {
+          _props.repeat = false;
+          fullscreen-window = { };
+        };
+        "Mod+Z".center-column = { };
+        "Mod+Minus" = {
+          _props.repeat = false;
+          set-column-width = "-10%";
+        };
+        "Mod+Equal" = {
+          _props.repeat = false;
+          set-column-width = "+10%";
+        };
+        "Mod+Shift+Minus" = {
+          _props.repeat = false;
+          set-window-height = "-10%";
+        };
+        "Mod+Shift+Equal" = {
+          _props.repeat = false;
+          set-window-height = "+10%";
+        };
+        "Print".spawn = [
+          flameshot
+          "gui"
+        ];
+        "Shift+Print".screenshot._props.show-pointer = false;
+        "Ctrl+Print".screenshot-screen._props.write-to-disk = false;
+        "Alt+Print".screenshot-window._props.write-to-disk = false;
+        "Mod+Shift+Q".quit = { };
+        "Mod+E".expand-column-to-available-width = { };
+        "Mod+Shift+S".toggle-keyboard-shortcuts-inhibit = { };
+        "Mod+Shift+C".set-dynamic-cast-window = { };
+        "Mod+Shift+Ctrl+C".clear-dynamic-cast-target = { };
+      }
+      // listToAttrs (
+        concatMap (n: [
+          {
+            name = "Mod+${toString n}";
+            value.focus-workspace = n;
+          }
+          {
+            name = "Mod+Shift+${toString n}";
+            value.move-column-to-workspace = n;
+          }
+        ]) (range 1 9)
+      );
   };
 }

@@ -6,8 +6,8 @@
   ...
 }:
 let
-  inherit (lib) mkIf mkEnableOption kdl;
-  inherit (lib.wktlnix) mkOpt enabled;
+  inherit (lib) mkIf mkEnableOption;
+  inherit (lib.wktlnix) enabled;
 
   niri = osConfig.programs.niri.package;
 
@@ -22,16 +22,25 @@ in
 
   options.wktlnix.programs.graphical.wms.niri = {
     enable = mkEnableOption "Whether or not to enable niri.";
-    extraConfig = mkOpt kdl.types.kdl-document [ ] "extra configuration for niri, in KDL format.";
   };
 
   config = mkIf cfg.enable {
     home.packages = with pkgs; [ wl-clipboard ];
 
-    programs.niri = {
+    wayland.windowManager.niri = {
+      enable = true;
       package = niri;
-
-      config = cfg.extraConfig;
+      # Keep current behavior: xwayland-satellite is spawned explicitly at
+      # startup (see startup.nix) and pointed at by config, not picked up
+      # from PATH where niri could race a second instance.
+      xwaylandSatellitePackage = null;
+      # Portal config stays system-managed (nixpkgs module) plus the
+      # user-level file from wktlnix.system.xdg; letting the HM module
+      # install its own would collide with that file.
+      portalPackage = null;
+      # niri.service is already provided system-wide; don't duplicate it
+      # into ~/.config/systemd/user.
+      systemd.enable = false;
     };
 
     wktlnix = {

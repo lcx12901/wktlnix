@@ -10,22 +10,7 @@ in
 
     programs = {
       graphical = {
-        wms.niri = {
-          enable = true;
-          extraConfig =
-            let
-              inherit (lib.kdl) node leaf flag;
-              output = arg: node "output" [ arg ];
-              leaf' = name: arg: leaf name [ arg ];
-            in
-            [
-              (output "DP-1" [
-                (leaf' "mode" "2560x1440@164.998")
-                (leaf' "scale" 1.0)
-                (flag "variable-refresh-rate")
-              ])
-            ];
-        };
+        wms.niri.enable = true;
       };
       terminal = {
         editors.neovim = enabled;
@@ -47,6 +32,13 @@ in
         nodejsEnable = true;
       };
     };
+  };
+
+  wayland.windowManager.niri.settings.output = {
+    _args = [ "DP-1" ];
+    mode = "2560x1440@164.998";
+    scale = 1.0;
+    variable-refresh-rate = { };
   };
 
   home.stateVersion = "26.05";
