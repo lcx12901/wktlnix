@@ -5,12 +5,12 @@ let
 in
 (pkgs.formats.yaml { }).generate "omp-config.yml" {
   modelRoles = {
-    default = "opencode-go/mimo-v2.6-flash:medium";
-    plan = "opencode-go/mimo-v2.6-flash:medium";
-    slow = "opencode-go/mimo-v2.6-flash:medium";
-    designer = "opencode-go/mimo-v2.6-flash:medium";
-    smol = "opencode-go/mimo-v2.6-flash:medium";
-    vision = "opencode-go/qwen3.5-plus:medium";
+    default = "xianyu/deepseek-v4.1-flash:medium";
+    plan = "xianyu/deepseek-v4.1-flash:medium";
+    slow = "xianyu/deepseek-v4.1-flash:medium";
+    designer = "xianyu/deepseek-v4.1-flash:medium";
+    smol = "xianyu/deepseek-v4.1-flash:medium";
+    vision = "xianyu/deepseek-v4.1-flash:medium";
   };
   setupVersion = 2;
   browser.relay = true;

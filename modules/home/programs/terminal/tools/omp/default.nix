@@ -19,7 +19,27 @@ let
   yaml = pkgs.formats.yaml { };
 
   modelsFile = yaml.generate "omp-models.yml" {
-    providers.opencode-go.apiKey = "!cat ${config.sops.secrets."OPENCODE_API_KEY".path}";
+    providers = {
+      opencode-go.apiKey = "!cat ${config.sops.secrets."OPENCODE_API_KEY".path}";
+      xianyu = {
+        baseUrl = "https://sub2api.xybbz.xyz/v1";
+        apiKey = "!cat ${config.sops.secrets."XY_API_KEY".path}";
+        api = "openai-completions";
+        models = [
+          {
+            id = "deepseek-v4.1-flash";
+            name = "Deepseek V4.1 Flash";
+            reasoning = true;
+            input = [
+              "text"
+              "image"
+            ];
+            contextWindow = 1000000;
+            maxTokens = 65536;
+          }
+        ];
+      };
+    };
   };
 
   configFile = import ./config.nix { inherit lib pkgs; };
@@ -72,6 +92,9 @@ in
     };
 
     # providers.opencode-go 的 apiKey，models.yml 用 !cat 读取
-    sops.secrets."OPENCODE_API_KEY" = { };
+    sops.secrets = {
+      "OPENCODE_API_KEY" = { };
+      "XY_API_KEY" = { };
+    };
   };
 }
