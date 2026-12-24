@@ -22,13 +22,13 @@ let
     providers = {
       opencode-go.apiKey = "!cat ${config.sops.secrets."OPENCODE_API_KEY".path}";
       xianyu = {
-        baseUrl = "https://sub2api.xybbz.xyz/v1";
+        baseUrl = "https://688.qzz.io/v1";
         apiKey = "!cat ${config.sops.secrets."XY_API_KEY".path}";
         api = "openai-completions";
         models = [
           {
             id = "deepseek-v4.1-flash";
-            name = "Deepseek V4.1 Flash";
+            name = "Deepseek V4.1-flash";
             reasoning = true;
             input = [
               "text"
