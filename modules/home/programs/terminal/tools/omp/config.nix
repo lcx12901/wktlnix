@@ -5,13 +5,23 @@ let
 in
 (pkgs.formats.yaml { }).generate "omp-config.yml" {
   modelRoles = {
-    default = "xianyu/deepseek-v4.1-flash:medium";
-    plan = "xianyu/deepseek-v4.1-flash:medium";
-    slow = "xianyu/deepseek-v4.1-flash:medium";
-    designer = "xianyu/deepseek-v4.1-flash:medium";
-    smol = "xianyu/deepseek-v4.1-flash:medium";
-    vision = "xianyu/deepseek-v4.1-flash:medium";
+    # GPT-6.2 Sol：核心决策
+    default = "gpt/gpt-6.2-sol";
+    plan = "gpt/gpt-6.2-sol:xhigh";
+    slow = "gpt/gpt-6.2-sol:xhigh";
+    designer = "gpt/gpt-6.2-sol:high";
+    # DeepSeek：编码执行
+    task = "deepseek/deepseek-v4.1-flash-1214";
+    advisor = "deepseek/deepseek-v4.1-flash";
+    # MiMo：轻量高频
+    smol = "opencode-go/mimo-v2.6-flash";
+    tiny = "opencode-go/mimo-v2.6-flash";
+    commit = "opencode-go/mimo-v2.6-flash";
+    memory = "opencode-go/mimo-v2.6-flash";
+    vision = "opencode-go/mimo-v2.6-flash";
   };
+  advisor.enabled = true;
+
   setupVersion = 2;
   browser.relay = true;
   startup.quiet = true;
