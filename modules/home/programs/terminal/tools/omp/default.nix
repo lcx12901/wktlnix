@@ -55,6 +55,17 @@ let
             contextWindow = 1050000;
             maxTokens = 128000;
           }
+          {
+            id = "gpt-6.3-astra";
+            name = "GPT-6.2 Astra";
+            reasoning = true;
+            input = [
+              "text"
+              "image"
+            ];
+            contextWindow = 1050000;
+            maxTokens = 128000;
+          }
         ];
       };
     };
