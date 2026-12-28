@@ -57,7 +57,7 @@ let
           }
           {
             id = "gpt-6.3-astra";
-            name = "GPT-6.2 Astra";
+            name = "GPT-6.3 Astra";
             reasoning = true;
             input = [
               "text"

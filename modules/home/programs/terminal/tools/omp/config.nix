@@ -7,7 +7,7 @@ in
   modelRoles = {
     # GPT-6.3 Astra：核心决策
     default = "gpt/gpt-6.3-astra";
-    plan = "gpt/6.3-astra:xhigh";
+    plan = "gpt/gpt-6.3-astra:xhigh";
     slow = "gpt/gpt-6.3-astra:xhigh";
     # GPT-6.2 Sol: 专业设计与审查
     designer = "gpt/gpt-6.2-sol:high";
