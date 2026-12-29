@@ -18,11 +18,11 @@ let
 in
 python3Packages.buildPythonApplication {
   pname = "mnemos-continuity";
-  version = "0.6.6";
+  version = "0.8.0";
 
   src = fetchurl {
-    url = "https://files.pythonhosted.org/packages/b1/b9/baaff562086160d0301b0d07747f5f921ceb95db5eac42b2c120790aeb79/mnemos_continuity-0.6.6.tar.gz";
-    hash = "sha256-UCVbEyq1wj9PgiNBxzTrwYZKtpZTKlTFeASi261Mn/M=";
+    url = "https://files.pythonhosted.org/packages/43/d0/a3a5ada2b26262d36945aa05b05bb8377363ff5848be2c53c19dbbd73fe3/mnemos_continuity-0.8.0.tar.gz";
+    hash = "sha256-N7617Lq6K21BTIJ3HZY/EaHfIdpR7Pl3j6fCdbBY7Ks=";
   };
 
   pyproject = true;

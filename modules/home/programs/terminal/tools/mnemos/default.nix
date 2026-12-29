@@ -35,9 +35,6 @@ in
       };
     };
 
-    # 单元名与 `mnemos daemon install --write` 生成的完全一致（默认 agent id
-    # 为 mnemos-agent），`mnemos doctor` 才会把它们认作已排程的 upkeep。
-    # 上游模板见 mnemos/setup/scheduler.py：systemd_units() + JOBS。
     systemd.user = {
       services = {
         mnemos-mnemos-agent-maintain = {
