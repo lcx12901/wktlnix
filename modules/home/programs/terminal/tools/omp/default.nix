@@ -64,6 +64,7 @@ in
 
   config = mkIf cfg.enable {
     wktlnix.programs.graphical.browsers.chromium = enabled;
+    wktlnix.programs.terminal.tools.mnemos = enabled;
 
     home = {
       packages = [ pkgs.llm-agents.omp ];
