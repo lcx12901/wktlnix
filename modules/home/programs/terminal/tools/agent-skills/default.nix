@@ -18,7 +18,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    # 同步到 ~/.agents/skills；omp 默认通过 skills.enableAgentsUser 读取该目录
     programs.agent-skills = {
       enable = true;
       sources = {
