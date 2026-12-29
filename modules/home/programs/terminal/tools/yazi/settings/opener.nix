@@ -69,16 +69,16 @@
         run = "${lib.getExe pkgs.atool} --extract --each --subdir --quiet -- \"$@\"";
         block = true;
       }
-      {
-        run = "${lib.getExe pkgs.unar} \"$1\"";
-        desc = "Extract here";
-        for = "unix";
-      }
-      {
-        run = "${lib.getExe pkgs.unar} \"%1\"";
-        desc = "Extract here";
-        for = "windows";
-      }
+      # {
+      #   run = "${lib.getExe pkgs.unar} \"$1\"";
+      #   desc = "Extract here";
+      #   for = "unix";
+      # }
+      # {
+      #   run = "${lib.getExe pkgs.unar} \"%1\"";
+      #   desc = "Extract here";
+      #   for = "windows";
+      # }
     ];
     play = [
       {

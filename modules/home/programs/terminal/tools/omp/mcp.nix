@@ -11,9 +11,9 @@ in
   "$schema" =
     "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json";
   mcpServers = {
-    nixos = {
-      command = getExe pkgs.mcp-nixos;
-    };
+    # nixos = {
+    #   command = getExe pkgs.mcp-nixos;
+    # };
     codegraph = {
       command = getExe pkgs.codegraph;
       args = [

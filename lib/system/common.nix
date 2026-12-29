@@ -12,8 +12,7 @@ in
       allowUnfreePredicate = _: true;
       permittedInsecurePackages = [
         "immersive-translate-1.33.3"
-        "pnpm-10.29.2"
-        "pnpm-10.34.0"
+        "pnpm-11.27.0"
       ];
     };
   };
