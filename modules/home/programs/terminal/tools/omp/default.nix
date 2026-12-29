@@ -21,26 +21,8 @@ let
   modelsFile = yaml.generate "omp-models.yml" {
     providers = {
       opencode-go.apiKey = "!cat ${config.sops.secrets."OPENCODE_API_KEY".path}";
-      deepseek = {
-        baseUrl = "https://688.qzz.io/v1";
-        apiKey = "!cat ${config.sops.secrets."XY_DS_API_KEY".path}";
-        api = "openai-completions";
-        models = [
-          {
-            id = "deepseek-v4.1-flash-1214";
-            name = "Deepseek V4.1-flash-1214";
-            reasoning = true;
-            input = [
-              "text"
-              "image"
-            ];
-            contextWindow = 1000000;
-            maxTokens = 65536;
-          }
-        ];
-      };
       gpt = {
-        baseUrl = "https://688.qzz.io/v1";
+        baseUrl = "https://sub2api.luciferai.cc/v1";
         apiKey = "!cat ${config.sops.secrets."XY_GPT_API_KEY".path}";
         api = "openai-completions";
         models = [
@@ -123,7 +105,6 @@ in
     # providers.opencode-go 的 apiKey，models.yml 用 !cat 读取
     sops.secrets = {
       "OPENCODE_API_KEY" = { };
-      "XY_DS_API_KEY" = { };
       "XY_GPT_API_KEY" = { };
     };
   };

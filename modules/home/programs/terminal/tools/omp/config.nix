@@ -5,22 +5,18 @@ let
 in
 (pkgs.formats.yaml { }).generate "omp-config.yml" {
   modelRoles = {
-    # GPT-6.3 Astra：核心决策
-    default = "gpt/gpt-6.3-astra";
-    plan = "gpt/gpt-6.3-astra:xhigh";
-    slow = "gpt/gpt-6.3-astra:xhigh";
-    # GPT-6.2 Sol: 专业设计与审查
+    default = "gpt/gpt-6.2-sol";
+    plan = "gpt/gpt-6.2-sol:xhigh";
+    slow = "gpt/gpt-6.2-sol:xhigh";
     designer = "gpt/gpt-6.2-sol:high";
-    advisor = "opencode-go/deepseek-v4.1-flash-1214";
-    # DeepSeek: Agent执行
+    advisor = "gpt/gpt-6.3-astra:high";
     task = "opencode-go/deepseek-v4.1-flash-1214";
-    # MiMo: 轻量任务与多模态
-    smol = "opencode-go/mimo-v2.6-flash";
-    tiny = "opencode-go/mimo-v2.6-flash";
-    commit = "opencode-go/mimo-v2.6-flash";
-    memory = "opencode-go/mimo-v2.6-flash";
-    widget = "opencode-go/mimo-v2.6-flash";
-    vision = "opencode-go/mimo-v2.6-flash";
+    smol = "opencode-go/deepseek-v4.1-flash-1214";
+    tiny = "opencode-go/deepseek-v4.1-flash-1214";
+    commit = "opencode-go/deepseek-v4.1-flash-1214";
+    memory = "opencode-go/deepseek-v4.1-flash-1214";
+    widget = "opencode-go/deepseek-v4.1-flash-1214";
+    vision = "opencode-go/deepseek-v4.1-flash-1214";
   };
   advisor.enabled = true;
 
