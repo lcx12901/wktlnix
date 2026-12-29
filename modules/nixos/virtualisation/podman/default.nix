@@ -6,7 +6,6 @@
 }:
 let
   inherit (lib) mkIf mkEnableOption;
-  inherit (lib.wktlnix) enabled;
 
   cfg = config.wktlnix.virtualisation.podman;
 in
