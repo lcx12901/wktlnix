@@ -122,7 +122,6 @@ in
         spacesForce = true;
         spaces = {
           "Mikasa" = {
-            id = "572910e1-4468-4832-a869-0b3a93e2f165";
             icon = "🎭";
             position = 1000;
             theme = {
@@ -141,7 +140,6 @@ in
             };
           };
           "Sakurajima" = {
-            id = "8ed24375-68d4-4d37-ab7e-b2e121f994c1";
             icon = "🦭";
             position = 1002;
             theme = {
